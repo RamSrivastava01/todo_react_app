@@ -1,22 +1,12 @@
 import { useContext, useState } from "react";
-import TodoContext from "../../context/TodoContext.js";
+
 import TodoDispatchContext from "../../context/TodoDispatchContext.js";
 
 function Todo({ todoData, isFinished, id }) {
-   const { list, setList } = useContext(TodoContext);
    const [isEditing, setIsEditing] = useState(false);
    const [editedText, setEditedText] = useState("");
 
    const { dispatch } = useContext(TodoDispatchContext);
-   function toggleFinished(e) {
-      setList((prevState) => {
-         return prevState.map((todo) => {
-            return todo.id == id
-               ? { ...todo, finished: e.target.checked }
-               : todo;
-         });
-      });
-   }
 
    function handleEditing(e, id) {
       if (isEditing) {
@@ -31,13 +21,6 @@ function Todo({ todoData, isFinished, id }) {
       setIsEditing(!isEditing);
    }
 
-   function handleDelete() {
-      setList((prevState) => {
-         return prevState.filter((todo) => {
-            return todo.id != id;
-         });
-      });
-   }
    return (
       <div className="flex items-center justify-between gap-4 border border-amber-400 rounded-lg px-4 py-2 bg-amber-300/40">
          <div className="flex items-center gap-3 min-w-0 flex-1">

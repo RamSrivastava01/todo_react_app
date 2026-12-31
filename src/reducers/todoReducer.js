@@ -12,11 +12,9 @@ export default function todoReducer(state, action) {
       const { id } = action.payload;
       return state.filter((t) => t.id !== id);
    } else if (action.type == "finish_todo") {
-      const todo = action.payload.todo;
-      const updatedList = state.map((t) => {
-         if (t.id == todo.id) {
-            [...state, { ...todo, finished: todo.isFinished }];
-         }
+      const { id, isFinished } = action.payload;
+      return state.map((t) => {
+         return t.id == id ? { ...t, finished: isFinished } : t;
       });
    }
    return state;
